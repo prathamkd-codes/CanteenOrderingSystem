@@ -14,8 +14,6 @@ services:
         sync: false
       - key: OTP_PEPPER
         sync: false
-      - key: CLIENT_ORIGIN
-        sync: false
       - key: STAFF_EMAIL
         sync: false
       - key: STAFF_NAME
