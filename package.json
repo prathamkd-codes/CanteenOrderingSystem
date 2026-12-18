@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {"dev": "npm run build && concurrently \"npm:dev:server\" \"npm:preview\"", "dev:server": "set NODE_ENV=development&& node server/index.js", "dev:web": "vite --configLoader runner --host 0.0.0.0", "build": "vite build --configLoader runner", "preview": "vite preview --configLoader runner --host 0.0.0.0 --port 5173 --strictPort", "test": "node --test", "start": "node server/index.js", "seed": "node server/seed.js"},
   "engines": {"node": ">=20.19.0"},
-  "dependencies": {"@vitejs/plugin-react":"^4.3.4","bcryptjs":"^2.4.3","cookie-parser":"^1.4.7","cors":"^2.8.5","dotenv":"^16.4.7","express":"^4.21.2","express-rate-limit":"^7.5.0","helmet":"^8.0.0","jsonwebtoken":"^9.0.2","lucide-react":"^0.468.0","mongoose":"^9.13.6","nodemailer":"^10.6.7","qrcode":"^1.5.4","react":"^18.3.1","react-dom":"^18.3.1","react-router-dom":"^7.18.8","socket.io":"^4.8.1","socket.io-client":"^4.8.1","vite":"^6.0.7","concurrently":"^9.1.2"},
-  "devDependencies": {"mongodb-memory-server":"^12.0.0","nodemon":"^3.1.7","tailwindcss":"^3.4.17","postcss":"^8.4.49","autoprefixer":"^10.4.20"}
+  "dependencies": {"@vitejs/plugin-react":"^4.3.4","autoprefixer":"^10.4.20","bcryptjs":"^2.4.3","cookie-parser":"^1.4.7","cors":"^2.8.5","dotenv":"^16.4.7","express":"^4.21.2","express-rate-limit":"^7.5.0","helmet":"^8.0.0","jsonwebtoken":"^9.0.2","lucide-react":"^0.468.0","mongoose":"^9.13.6","nodemailer":"^10.6.7","postcss":"^8.4.49","qrcode":"^1.5.4","react":"^18.3.1","react-dom":"^18.3.1","react-router-dom":"^7.18.8","socket.io":"^4.8.1","socket.io-client":"^4.8.1","tailwindcss":"^3.4.17","vite":"^6.0.7","concurrently":"^9.1.2"},
+  "devDependencies": {"mongodb-memory-server":"^12.0.0","nodemon":"^3.1.7"}
 }
