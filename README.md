@@ -32,7 +32,7 @@ For a no-cost public demo, deploy this as one Render web service. The service bu
 2. Create an Atlas database and database user. Copy its connection string into the Render environment variable `MONGODB_URI`.
 3. In Render, create a Blueprint from the repository and use the included `render.yaml`, or create a Node web service with build command `npm ci && npm run build` and start command `npm start`.
 4. Configure `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `OTP_PEPPER`, and `CLIENT_ORIGIN`. Set `CLIENT_ORIGIN` to the exact HTTPS origin Render assigns to the service, without a trailing slash. Set separate random values of at least 32 characters for `JWT_SECRET` and `OTP_PEPPER`.
-5. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM` with an email provider that permits the chosen SMTP port from Render. Render's free service blocks outbound SMTP ports 25, 465, and 587; provider support for port 2525 varies. Email must work before users can receive OTP codes.
+5. For Render Free, configure Resend over HTTPS with `RESEND_API_KEY` and `RESEND_FROM`. Create a Resend sending API key and use a sender address on a verified domain. Render Free blocks common SMTP ports, so SMTP settings are intended for other hosts/local environments. Resend's test sender is restricted to testing and cannot deliver OTPs to all students.
 6. Set `STAFF_EMAIL` and `STAFF_NAME`. Run `npm run seed` once against the Atlas database to add the initial menu and staff account.
 7. Open the assigned `https://<service>.onrender.com` URL on a phone and verify registration, OTP delivery, student ordering, staff operations, and Socket.IO updates.
 
@@ -40,7 +40,7 @@ The app supports Vercel as a separate frontend host, but a separate frontend and
 
 ## Email OTP
 
-Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM`. OTPs are cryptographically generated, HMAC-hashed before storage, expire after five minutes, have a 30-second resend cooldown and five verification attempts, and are cleared after successful use. Login and registration are OTP-only. The signed session is set in an HttpOnly, SameSite=Lax cookie with a 12-hour expiry (Secure is enabled in production). Use HTTPS and same-site frontend/API hosts in production.
+For Render Free, set `RESEND_API_KEY` and `RESEND_FROM`; the server sends via Resend's HTTPS API. On other hosts, SMTP remains available through `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM`. OTPs are cryptographically generated, HMAC-hashed before storage, expire after five minutes, have a 30-second resend cooldown and five verification attempts, and are cleared after successful use. Login and registration are OTP-only. The signed session is set in an HttpOnly, SameSite=Lax cookie with a 12-hour expiry (Secure is enabled in production). Use HTTPS and same-site frontend/API hosts in production.
 
 ## Payments
 
