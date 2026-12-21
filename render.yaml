@@ -3,7 +3,7 @@ services:
     name: dbit-canteen-api
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV
@@ -14,11 +14,11 @@ services:
         sync: false
       - key: OTP_PEPPER
         sync: false
-      - key: CLIENT_ORIGIN
-        sync: false
       - key: STAFF_EMAIL
-        sync: false
+        value: staff@dbit.local
       - key: STAFF_NAME
+        value: Canteen Staff
+      - key: STAFF_OTP_EMAIL
         sync: false
       - key: SMTP_HOST
         sync: false
@@ -29,4 +29,8 @@ services:
       - key: SMTP_PASS
         sync: false
       - key: SMTP_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
         sync: false
